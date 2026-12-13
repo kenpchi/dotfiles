@@ -1,25 +1,29 @@
 # Dotfiles
 
+Personal macOS development setup with Tokyo Night, Vim-style navigation, and a keyboard-first workflow.
+
 ## Stack
 
 | Tool                               | Description                     |
 | ---------------------------------- | ------------------------------- |
 | [Neovim](./nvim/README.md)         | LazyVim, LSP, Blink.cmp, Snacks |
 | [Kitty](./kitty/README.md)         | Terminal emulator               |
+| [tmux](./tmux/)                    | Terminal sessions and panes     |
 | [AeroSpace](./aerospace/README.md) | Tiling window manager           |
-| [Starship](./starship/README.md)   | Minimal shell prompt            |
+| [Starship](./starship/README.md)   | Shell prompt                    |
 | [Zsh](./zsh/README.md)             | Shell, aliases, completion      |
 
 ## Tools
 
-| Category    | Stack                        |
-| ----------- | ---------------------------- |
-| Editor      | Neovim, LazyVim              |
-| Terminal    | Kitty, Zsh, Starship         |
-| Navigation  | Snacks, Flash, Harpoon       |
-| Development | Git, Docker, Kubernetes      |
-| Languages   | TypeScript, Go, Python, Rust |
-| CLI         | eza, bat, fzf                |
+| Category    | Stack                                  |
+| ----------- | -------------------------------------- |
+| Navigation  | Snacks, Flash, Harpoon                 |
+| Editing     | Blink.cmp, Treesitter, LSP             |
+| Formatting  | Conform, Prettier                      |
+| Testing     | Neotest                                |
+| Development | Git, Docker, Kubernetes                |
+| Languages   | TypeScript, Go, Python, Rust, SQL, PHP |
+| CLI         | eza, bat, fzf                          |
 
 ## Appearance
 
@@ -29,17 +33,17 @@
 
 ## Setup
 
-**Requirements:** macOS, Homebrew, Git, JetBrainsMono Nerd Font.
+Requirements: macOS, Homebrew, Git, and JetBrainsMono Nerd Font.
 
 ```bash
-git clone git@github.com:marnguye/dotfiles.git ~/.dotfiles
+git clone git@github.com:kenpchi/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ```
 
 Install the main tools:
 
 ```bash
-brew install neovim kitty starship zsh eza bat fzf
+brew install neovim kitty tmux starship zsh eza bat fzf
 ```
 
 Install AeroSpace separately.
@@ -54,4 +58,4 @@ Install AeroSpace separately.
 | `starship/.config/starship.toml` | `~/.config/starship.toml`            |
 | `zsh/.zshrc`                     | `~/.zshrc`                           |
 
-Configuration files are linked manually. See individual README files for shortcuts and details.
+Configuration files are linked manually. See each tool's README for shortcuts and settings.
