@@ -2,6 +2,27 @@ return {
   {
     "folke/snacks.nvim",
     opts = {
+      indent = {
+        enabled = true,
+        priority = 1,
+        char = "│",
+        only_scope = false,
+        only_current = false,
+        hl = "SnacksIndent",
+        animate = {
+          enabled = false,
+        },
+        scope = {
+          enabled = true,
+          char = "│",
+          underline = false,
+          only_current = true,
+          hl = "SnacksIndentScope",
+        },
+        chunk = {
+          enabled = false,
+        },
+      },
       picker = {
         enabled = true,
         ui_select = true,

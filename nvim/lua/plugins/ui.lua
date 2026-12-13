@@ -93,6 +93,8 @@ return {
         hl.SnacksPickerPreviewBorder = { fg = border, bg = surface }
         hl.SnacksPickerList = { fg = c.fg, bg = surface }
         hl.SnacksPickerListCursorLine = { fg = c.fg, bg = selection, bold = true }
+        hl.SnacksIndent = { fg = "#414868", nocombine = true }
+        hl.SnacksIndentScope = { fg = "#7aa2f7", nocombine = true }
 
         hl.TroubleNormal = { fg = c.fg, bg = surface }
         hl.TroubleText = { fg = c.fg }
@@ -122,6 +124,37 @@ return {
         hl.NotifyERRORBorder = { fg = c.red }
         hl.NotifyDEBUGBorder = { fg = muted }
         hl.NotifyTRACEBorder = { fg = c.magenta }
+
+        hl.BlinkCmpMenu = { fg = "#c0caf5", bg = "#1f2335" }
+        hl.BlinkCmpMenuBorder = { fg = "#363b54", bg = "#1f2335" }
+        hl.BlinkCmpMenuSelection = { fg = "#c0caf5", bg = "#292e42" }
+        hl.BlinkCmpLabel = { fg = "#c0caf5" }
+        hl.BlinkCmpLabelMatch = { fg = "#c0caf5", bold = true }
+        hl.BlinkCmpLabelDescription = { fg = "#737aa2" }
+        hl.BlinkCmpLabelDetail = { fg = "#737aa2" }
+        hl.BlinkCmpKind = { fg = "#8991b3" }
+        hl.BlinkCmpDoc = { fg = "#c0caf5", bg = "#1f2335" }
+        hl.BlinkCmpDocBorder = { fg = "#363b54", bg = "#1f2335" }
+
+        hl.RenderMarkdownH1 = { fg = "#c0caf5", bold = true }
+        hl.RenderMarkdownH2 = { fg = "#c0caf5", bold = true }
+        hl.RenderMarkdownH3 = { fg = "#a9b1d6", bold = true }
+        hl.RenderMarkdownH4 = { fg = "#a9b1d6" }
+        hl.RenderMarkdownH5 = { fg = "#8991b3" }
+        hl.RenderMarkdownH6 = { fg = "#8991b3" }
+
+        hl.RenderMarkdownCode = { bg = "#202435" }
+        hl.RenderMarkdownCodeInline = { bg = "#292e42" }
+
+        hl.RenderMarkdownTableHead = { fg = "#8991b3" }
+        hl.RenderMarkdownTableRow = { fg = "#414868" }
+        hl.RenderMarkdownTableFill = { fg = "#414868" }
+
+        hl.RenderMarkdownBullet = { fg = "#8991b3" }
+        hl.RenderMarkdownQuote = { fg = "#565f89" }
+
+        hl.RenderMarkdownUnchecked = { fg = "#8991b3" }
+        hl.RenderMarkdownChecked = { fg = "#9ece6a" }
       end,
     },
   },
