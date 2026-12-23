@@ -5,6 +5,7 @@ vim.g.lazyvim_cmp = "blink.cmp"
 
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
+vim.g.lazyvim_inlay_hints = false
 
 local opt = vim.opt
 
