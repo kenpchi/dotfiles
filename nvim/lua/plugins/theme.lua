@@ -1,30 +1,77 @@
+local themes = {
+  "gruvbox",
+  "gruvbox-material",
+  "catppuccin-mocha",
+  "catppuccin-macchiato",
+  "catppuccin-frappe",
+  "catppuccin-latte",
+  "kanagawa-wave",
+  "kanagawa-dragon",
+  "kanagawa-lotus",
+  "rose-pine-main",
+  "rose-pine-moon",
+  "rose-pine-dawn",
+  "nightfox",
+  "duskfox",
+  "nordfox",
+  "terafox",
+  "carbonfox",
+  "dayfox",
+  "dawnfox",
+  "github_dark",
+  "github_dark_dimmed",
+  "github_light",
+  "everforest",
+  "cyberdream",
+  "vscode",
+  "onedark",
+  "onedark_vivid",
+  "dracula",
+  "nord",
+  "solarized-osaka",
+  "material",
+  "oxocarbon",
+  "sonokai",
+  "nordic",
+  "moonfly",
+  "melange",
+  "tokyodark",
+  "bamboo",
+  "edge",
+  "tokyonight-night",
+  "tokyonight-storm",
+  "tokyonight-moon",
+  "tokyonight-day",
+}
+
+local function search_themes()
+  Snacks.picker.colorschemes({
+    layout = {
+      preset = "vertical",
+    },
+    confirm = function(picker, item)
+      picker:close()
+
+      if not item then
+        return
+      end
+
+      if picker.preview then
+        picker.preview.state.colorscheme = nil
+      end
+
+      vim.schedule(function()
+        local ok, err = pcall(require("themery").setThemeByName, item.text, true)
+
+        if not ok then
+          vim.notify("Failed to apply theme: " .. tostring(err), vim.log.levels.ERROR)
+        end
+      end)
+    end,
+  })
+end
+
 return {
-  {
-    "catppuccin/nvim",
-    name = "catppuccin",
-    lazy = false,
-    priority = 1000,
-    opts = {},
-  },
-  {
-    "rebelot/kanagawa.nvim",
-    lazy = false,
-    priority = 1000,
-    opts = {},
-  },
-  {
-    "rose-pine/neovim",
-    name = "rose-pine",
-    lazy = false,
-    priority = 1000,
-    opts = {},
-  },
-  {
-    "EdenEast/nightfox.nvim",
-    lazy = false,
-    priority = 1000,
-    opts = {},
-  },
   {
     "ellisonleao/gruvbox.nvim",
     lazy = false,
@@ -41,137 +88,120 @@ return {
     },
   },
   {
+    "catppuccin/nvim",
+    name = "catppuccin",
+    lazy = true,
+    opts = {},
+  },
+  {
+    "rebelot/kanagawa.nvim",
+    lazy = true,
+    opts = {},
+  },
+  {
+    "rose-pine/neovim",
+    name = "rose-pine",
+    lazy = true,
+    opts = {},
+  },
+  {
+    "EdenEast/nightfox.nvim",
+    lazy = true,
+    opts = {},
+  },
+  {
     "sainnhe/gruvbox-material",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
   },
   {
     "projekt0n/github-nvim-theme",
     name = "github-theme",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
   {
     "sainnhe/everforest",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
   },
   {
     "scottmckendry/cyberdream.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
   {
     "Mofiqul/vscode.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
   {
     "olimorris/onedarkpro.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
   {
     "Mofiqul/dracula.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
   {
     "shaunsingh/nord.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
   },
   {
     "craftzdog/solarized-osaka.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
   {
     "marko-cerovac/material.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
   {
     "nyoom-engineering/oxocarbon.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     build = false,
   },
   {
     "sainnhe/sonokai",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
   },
   {
     "AlexvZyl/nordic.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
   {
     "bluz71/vim-moonfly-colors",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
   },
   {
     "savq/melange-nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
   },
   {
     "tiagovla/tokyodark.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
   {
     "ribru17/bamboo.nvim",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
     opts = {},
   },
   {
     "sainnhe/edge",
-    lazy = false,
-    priority = 1000,
+    lazy = true,
   },
   {
     "zaldih/themery.nvim",
     lazy = false,
     priority = 900,
     config = function()
-      local themery = require("themery")
-      local themes = vim.fn.getcompletion("", "color")
-
-      themery.setup({
+      require("themery").setup({
         themes = themes,
         livePreview = true,
       })
-
-      local function search_themes()
-        Snacks.picker.colorschemes({
-          confirm = function(picker, item)
-            picker:close()
-
-            if not item then
-              return
-            end
-
-            picker.preview.state.colorscheme = nil
-
-            vim.schedule(function()
-              themery.setThemeByName(item.text, true)
-            end)
-          end,
-        })
-      end
 
       vim.api.nvim_create_user_command("ThemeSearch", search_themes, {})
     end,
@@ -185,13 +215,9 @@ return {
         "<leader>uL",
         function()
           local themery = require("themery")
+          local target = vim.o.background == "light" and "gruvbox" or "github_light"
 
-          if vim.o.background == "light" then
-            vim.o.background = "dark"
-            themery.setThemeByName("gruvbox", true)
-          else
-            themery.setThemeByName("github_light", true)
-          end
+          themery.setThemeByName(target, true)
         end,
         desc = "Toggle light/dark theme",
       },
