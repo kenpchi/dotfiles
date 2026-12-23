@@ -2,6 +2,20 @@ return {
   {
     "folke/snacks.nvim",
     opts = {
+      bigfile = {
+        enabled = true,
+        notify = false,
+      },
+      quickfile = {
+        enabled = true,
+      },
+      words = {
+        enabled = true,
+        debounce = 250,
+        notify_jump = false,
+        notify_end = false,
+        modes = { "n" },
+      },
       indent = {
         enabled = true,
         priority = 1,
@@ -9,9 +23,7 @@ return {
         only_scope = false,
         only_current = false,
         hl = "SnacksIndent",
-        animate = {
-          enabled = false,
-        },
+        animate = { enabled = false },
         scope = {
           enabled = true,
           char = "│",
@@ -19,15 +31,18 @@ return {
           only_current = true,
           hl = "SnacksIndentScope",
         },
-        chunk = {
-          enabled = false,
-        },
+        chunk = { enabled = false },
       },
       picker = {
         enabled = true,
         ui_select = true,
         layout = { preset = "default", cycle = true },
-        matcher = { fuzzy = true, smartcase = true, filename_bonus = true, frecency = true },
+        matcher = {
+          fuzzy = true,
+          smartcase = true,
+          filename_bonus = true,
+          frecency = true,
+        },
         win = {
           input = {
             keys = {
