@@ -1,164 +1,199 @@
 return {
-  -- Tokyo Night
-  {
-    "folke/tokyonight.nvim",
-    lazy = false,
-    priority = 1000,
-    opts = {
-      style = "night",
-      transparent = true,
-      terminal_colors = true,
-      styles = {
-        comments = { italic = true },
-        keywords = { italic = false },
-        sidebars = "transparent",
-        floats = "transparent",
-      },
-    },
-  },
-
-  -- Catppuccin (4 variants — latte, frappe, macchiato, mocha)
   {
     "catppuccin/nvim",
     name = "catppuccin",
-    lazy = true,
-    opts = {
-      transparent_background = true,
-      flavour = "mocha",
-    },
+    lazy = false,
+    priority = 1000,
+    opts = {},
   },
-
-  -- Kanagawa
   {
     "rebelot/kanagawa.nvim",
-    lazy = true,
-    opts = {
-      transparent = true,
-      theme = "wave", -- wave | dragon | lotus
-    },
+    lazy = false,
+    priority = 1000,
+    opts = {},
   },
-
-  -- Rose Pine
   {
     "rose-pine/neovim",
     name = "rose-pine",
-    lazy = true,
-    opts = {
-      variant = "moon", -- auto | main | moon | dawn
-      dark_variant = "moon",
-      dim_inactive_windows = true,
-      extend_background_behind_borders = true,
-      styles = {
-        transparency = true,
-      },
-    },
+    lazy = false,
+    priority = 1000,
+    opts = {},
   },
-
-  -- Gruvbox
-  {
-    "ellisonleao/gruvbox.nvim",
-    lazy = true,
-    opts = {
-      transparent_mode = true,
-      contrast = "hard", -- hard | soft | ""
-    },
-  },
-
-  -- Everforest
-  {
-    "sainnhe/everforest",
-    lazy = true,
-    init = function()
-      vim.g.everforest_background = "hard"
-      vim.g.everforest_enable_italic = 1
-      vim.g.everforest_transparent_background = 1
-    end,
-  },
-
-  -- Nightfox (6 variant)
   {
     "EdenEast/nightfox.nvim",
-    lazy = true,
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
+    "ellisonleao/gruvbox.nvim",
+    lazy = false,
+    priority = 1000,
     opts = {
-      options = {
-        transparent = true,
-        styles = {
-          comments = "italic",
-          keywords = "bold",
-        },
+      contrast = "soft",
+      italic = {
+        comments = false,
+        strings = false,
+        emphasis = true,
+        operators = false,
+        folds = true,
       },
     },
   },
-
-  -- Oxocarbon (IBM Research design)
   {
-    "nyoom-engineering/oxocarbon.nvim",
-    lazy = true,
+    "sainnhe/gruvbox-material",
+    lazy = false,
+    priority = 1000,
   },
-
-  -- Nord
   {
-    "shaunsingh/nord.nvim",
-    lazy = true,
-    init = function()
-      vim.g.nord_enable_sidebar_background = true
-      vim.g.nord_italic = true
-    end,
+    "projekt0n/github-nvim-theme",
+    name = "github-theme",
+    lazy = false,
+    priority = 1000,
+    opts = {},
   },
-
-  -- Cyberdream (neon futurstic)
+  {
+    "sainnhe/everforest",
+    lazy = false,
+    priority = 1000,
+  },
   {
     "scottmckendry/cyberdream.nvim",
-    lazy = true,
-    opts = {
-      transparent = true,
-      italic_comments = true,
-      borderless_telescope = true,
-    },
+    lazy = false,
+    priority = 1000,
+    opts = {},
   },
-
-  -- ── Theme picker (live preview) ────────
+  {
+    "Mofiqul/vscode.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
+    "olimorris/onedarkpro.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
+    "Mofiqul/dracula.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
+    "shaunsingh/nord.nvim",
+    lazy = false,
+    priority = 1000,
+  },
+  {
+    "craftzdog/solarized-osaka.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
+    "marko-cerovac/material.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
+    "nyoom-engineering/oxocarbon.nvim",
+    lazy = false,
+    priority = 1000,
+    build = false,
+  },
+  {
+    "sainnhe/sonokai",
+    lazy = false,
+    priority = 1000,
+  },
+  {
+    "AlexvZyl/nordic.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
+    "bluz71/vim-moonfly-colors",
+    lazy = false,
+    priority = 1000,
+  },
+  {
+    "savq/melange-nvim",
+    lazy = false,
+    priority = 1000,
+  },
+  {
+    "tiagovla/tokyodark.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
+    "ribru17/bamboo.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
+    "sainnhe/edge",
+    lazy = false,
+    priority = 1000,
+  },
   {
     "zaldih/themery.nvim",
     lazy = false,
+    priority = 900,
+    config = function()
+      local themery = require("themery")
+      local themes = vim.fn.getcompletion("", "color")
+
+      themery.setup({
+        themes = themes,
+        livePreview = true,
+      })
+
+      local function search_themes()
+        Snacks.picker.colorschemes({
+          confirm = function(picker, item)
+            picker:close()
+
+            if not item then
+              return
+            end
+
+            picker.preview.state.colorscheme = nil
+
+            vim.schedule(function()
+              themery.setThemeByName(item.text, true)
+            end)
+          end,
+        })
+      end
+
+      vim.api.nvim_create_user_command("ThemeSearch", search_themes, {})
+    end,
     keys = {
-      { "<leader>ut", "<cmd>Themery<CR>", desc = "Theme browser" },
-    },
-    opts = {
-      livePreview = true,
-      themes = {
-        -- Tokyo Night varianty
-        { name = "Tokyo Night", colorscheme = "tokyonight-night" },
-        { name = "Tokyo Storm", colorscheme = "tokyonight-storm" },
-        { name = "Tokyo Moon", colorscheme = "tokyonight-moon" },
-        { name = "Tokyo Day", colorscheme = "tokyonight-day" },
-        -- Catppuccin varianty
-        { name = "Catppuccin Mocha", colorscheme = "catppuccin-mocha" },
-        { name = "Catppuccin Macchiato", colorscheme = "catppuccin-macchiato" },
-        { name = "Catppuccin Frappe", colorscheme = "catppuccin-frappe" },
-        { name = "Catppuccin Latte", colorscheme = "catppuccin-latte" },
-        -- Kanagawa varianty
-        { name = "Kanagawa Wave", colorscheme = "kanagawa-wave" },
-        { name = "Kanagawa Dragon", colorscheme = "kanagawa-dragon" },
-        { name = "Kanagawa Lotus", colorscheme = "kanagawa-lotus" },
-        -- Rose Pine
-        { name = "Rose Pine", colorscheme = "rose-pine" },
-        { name = "Rose Pine Moon", colorscheme = "rose-pine-moon" },
-        { name = "Rose Pine Dawn", colorscheme = "rose-pine-dawn" },
-        -- Nightfox varianty
-        { name = "Nightfox", colorscheme = "nightfox" },
-        { name = "Dayfox", colorscheme = "dayfox" },
-        { name = "Dawnfox", colorscheme = "dawnfox" },
-        { name = "Duskfox", colorscheme = "duskfox" },
-        { name = "Nordfox", colorscheme = "nordfox" },
-        { name = "Terafox", colorscheme = "terafox" },
-        { name = "Carbonfox", colorscheme = "carbonfox" },
-        -- Others
-        { name = "Gruvbox Dark", colorscheme = "gruvbox" },
-        { name = "Everforest", colorscheme = "everforest" },
-        { name = "Oxocarbon", colorscheme = "oxocarbon" },
-        { name = "Nord", colorscheme = "nord" },
-        { name = "Cyberdream", colorscheme = "cyberdream" },
+      {
+        "<leader>uT",
+        "<cmd>ThemeSearch<cr>",
+        desc = "Search themes",
+      },
+      {
+        "<leader>uL",
+        function()
+          local themery = require("themery")
+
+          if vim.o.background == "light" then
+            vim.o.background = "dark"
+            themery.setThemeByName("gruvbox", true)
+          else
+            themery.setThemeByName("github_light", true)
+          end
+        end,
+        desc = "Toggle light/dark theme",
       },
     },
   },
