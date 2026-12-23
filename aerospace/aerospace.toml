@@ -82,21 +82,21 @@ alt-c = 'workspace C'
 alt-d = 'workspace D'
 alt-e = 'workspace E'
 
-alt-shift-1 = ['move-node-to-workspace 1', 'workspace 1']
-alt-shift-2 = ['move-node-to-workspace 2', 'workspace 2']
-alt-shift-3 = ['move-node-to-workspace 3', 'workspace 3']
-alt-shift-4 = ['move-node-to-workspace 4', 'workspace 4']
-alt-shift-5 = ['move-node-to-workspace 5', 'workspace 5']
-alt-shift-6 = ['move-node-to-workspace 6', 'workspace 6']
-alt-shift-7 = ['move-node-to-workspace 7', 'workspace 7']
-alt-shift-8 = ['move-node-to-workspace 8', 'workspace 8']
-alt-shift-9 = ['move-node-to-workspace 9', 'workspace 9']
+alt-shift-1 = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move 1'
+alt-shift-2 = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move 2'
+alt-shift-3 = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move 3'
+alt-shift-4 = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move 4'
+alt-shift-5 = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move 5'
+alt-shift-6 = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move 6'
+alt-shift-7 = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move 7'
+alt-shift-8 = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move 8'
+alt-shift-9 = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move 9'
 
-alt-shift-a = ['move-node-to-workspace A', 'workspace A']
-alt-shift-b = ['move-node-to-workspace B', 'workspace B']
-alt-shift-c = ['move-node-to-workspace C', 'workspace C']
-alt-shift-d = ['move-node-to-workspace D', 'workspace D']
-alt-shift-e = ['move-node-to-workspace E', 'workspace E']
+alt-shift-a = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move A'
+alt-shift-b = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move B'
+alt-shift-c = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move C'
+alt-shift-d = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move D'
+alt-shift-e = 'exec-and-forget /bin/bash ~/.dotfiles/aerospace/ws-state.sh move E'
 
 alt-tab = 'workspace-back-and-forth'
 
@@ -120,3 +120,7 @@ alt-shift-h = ['join-with left', 'mode main']
 alt-shift-j = ['join-with down', 'mode main']
 alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = net.kovidgoyal.kitty'
+run = 'move-node-to-workspace 1'
